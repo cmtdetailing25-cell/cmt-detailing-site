@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import { SITE_URL } from "@/lib/site";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -26,7 +27,7 @@ const canvaSans = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cmtdetailing.com"),
+  metadataBase: new URL(SITE_URL),
   title: "Mobile Car Detailing in Taunton, MA | CMT Detailing",
   description:
     "Mobile detailing in Taunton, MA & nearby towns. Interior, full details, paint correction & ceramic coating at your driveway. See prices & request a booking.",
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     title: "Mobile Car Detailing in Taunton, MA | CMT Detailing",
     description:
       "Mobile detailing in Taunton, MA & nearby towns. Interior, full details, paint correction & ceramic coating at your driveway. See prices & request a booking.",
-    url: "https://cmtdetailing.com",
+    url: SITE_URL,
     images: [
       {
         url: "/images/hero-mustang.jpg",
@@ -59,7 +60,7 @@ const localBusinessJsonLd = {
   name: "CMT Detailing",
   description:
     "Professional mobile car detailing in Taunton, MA — interior, exterior and full details, paint enhancement and correction, and ceramic coating, brought directly to your driveway.",
-  url: "https://cmtdetailing.com",
+  url: SITE_URL,
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",

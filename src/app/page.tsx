@@ -6,6 +6,7 @@ import HomeHeader from "@/components/HomeHeader";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: "Mobile Car Detailing in Taunton, MA | CMT Detailing",
   description:
     "Mobile detailing in Taunton, MA & nearby towns. Interior, full details, paint correction & ceramic coating at your driveway. See prices & request a booking.",

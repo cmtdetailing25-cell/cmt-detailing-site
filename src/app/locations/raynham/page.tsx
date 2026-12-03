@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/locations/raynham" },
   title: "Mobile Car Detailing in Raynham, MA | CMT Detailing",
   description:
     "Mobile car detailing in Raynham, MA — interior, full details, paint correction & ceramic coating at your driveway. From $100. We come to you.",
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
     title: "Mobile Car Detailing in Raynham, MA | CMT Detailing",
     description:
       "Mobile car detailing in Raynham, MA — interior, full details, paint correction & ceramic coating at your driveway. From $100. We come to you.",
-    url: "https://cmtdetailing.com/locations/raynham",
+    url: `${SITE_URL}/locations/raynham`,
     images: [
       {
         url: "/images/hero-mustang.jpg",
@@ -81,7 +83,7 @@ const townJsonLd = {
   provider: {
     "@type": "LocalBusiness",
     name: "CMT Detailing",
-    url: "https://cmtdetailing.com",
+    url: SITE_URL,
     priceRange: "$$",
   },
   areaServed: {
@@ -90,7 +92,7 @@ const townJsonLd = {
     addressRegion: "MA",
     addressCountry: "US",
   },
-  url: "https://cmtdetailing.com/locations/raynham",
+  url: `${SITE_URL}/locations/raynham`,
 };
 
 export default function RaynhamPage() {

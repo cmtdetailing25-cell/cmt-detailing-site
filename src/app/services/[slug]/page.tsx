@@ -68,6 +68,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title: `${config.title} in Taunton, MA | CMT Detailing`,
     description: config.description,
+    alternates: { canonical: `/services/${params.slug}` },
   };
 }
 

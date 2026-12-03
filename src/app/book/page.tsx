@@ -3,6 +3,7 @@ import FadeUp from "@/components/FadeUp";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/book" },
   title: "Book Mobile Detailing in Taunton, MA | CMT Detailing",
   description:
     "Request your mobile detail in Taunton, MA in about 2 minutes. Pick your service and time — we confirm and come to you.",
