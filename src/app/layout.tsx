@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import SeasonBanner from "@/components/SeasonBanner";
 import { SITE_URL } from "@/lib/site";
 
 const montserrat = Montserrat({
@@ -102,6 +103,7 @@ export default function RootLayout({
         <Script id="google-analytics" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-F8PQ1DLQFD');`}
         </Script>
+        <SeasonBanner />
         <Navbar />
         <main>{children}</main>
         <script
