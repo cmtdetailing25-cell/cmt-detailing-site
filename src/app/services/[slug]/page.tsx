@@ -122,7 +122,7 @@ const RICH: Partial<Record<string, RichContent>> = {
     faqs: [
       {
         q: "How much does ceramic coating cost in Taunton, MA?",
-        a: "Packages are from $1,000 for 1-Year Protection, $1,500–$1,800 for the 7-Year Coating and from $2,000 for the 9-Year Coating. Send a request with your vehicle and we'll confirm the details with you directly.",
+        a: "1-Year Protection starts at $1,000, the 7-Year Coating is $1,500–$1,800, and the 9-Year Coating starts at $2,000. Send a request with your vehicle and we'll confirm the details with you directly.",
       },
       {
         q: "What's the difference between the 1-, 7- and 9-year packages?",
@@ -196,7 +196,7 @@ export default async function ServiceGalleryPage({
         <div className="max-w-2xl mx-auto">
           <Link
             href="/services"
-            className="inline-flex items-center gap-1.5 text-zinc-600 hover:text-zinc-400 text-xs tracking-widest uppercase font-medium transition-colors mb-8"
+            className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-zinc-200 text-xs tracking-widest uppercase font-medium transition-colors mb-8"
           >
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -204,28 +204,28 @@ export default async function ServiceGalleryPage({
             All Services
           </Link>
 
-          <p className="text-zinc-600 text-xs font-semibold uppercase tracking-[0.25em] mb-4">
-            {rich ? "CMT Detailing · Mobile Service" : "CMT Detailing · Gallery"}
+          <p className="text-zinc-400 text-xs font-semibold uppercase tracking-[0.25em] mb-4">
+            CMT Detailing · Mobile Service
           </p>
 
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4">
             {rich ? rich.h1 : config.title}
           </h1>
 
-          <p className="text-zinc-500 text-base md:text-lg font-medium mb-6 tracking-wide">
+          <p className="text-zinc-300 text-base md:text-lg font-medium mb-6 tracking-wide">
             {config.subtitle}
           </p>
 
           {rich ? (
             <div className="mb-10">
               {rich.intro.map((para) => (
-                <p key={para} className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-xl mx-auto mb-5">
+                <p key={para} className="text-zinc-300 text-sm md:text-base leading-relaxed max-w-xl mx-auto mb-5">
                   {para}
                 </p>
               ))}
             </div>
           ) : (
-            <p className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-xl mx-auto mb-10">
+            <p className="text-zinc-300 text-sm md:text-base leading-relaxed max-w-xl mx-auto mb-10">
               {config.description}
             </p>
           )}
@@ -270,14 +270,14 @@ export default async function ServiceGalleryPage({
                         </li>
                       ))}
                     </ul>
-                    <p className="text-zinc-500 text-xs leading-relaxed">
-                      <span className="font-semibold text-zinc-400">Best for: </span>
+                    <p className="text-zinc-300 text-xs leading-relaxed">
+                      <span className="font-semibold text-zinc-200">Best for: </span>
                       {t.bestFor}
                     </p>
                   </div>
                 ))}
               </div>
-              {rich.addOns && <p className="text-zinc-500 text-sm text-center mt-8">{rich.addOns}</p>}
+              {rich.addOns && <p className="text-zinc-300 text-sm text-center mt-8">{rich.addOns}</p>}
             </div>
           </section>
 
@@ -286,7 +286,7 @@ export default async function ServiceGalleryPage({
             <div className="max-w-3xl mx-auto">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-6">{rich.compare.heading}</h2>
               {rich.compare.body.map((para) => (
-                <p key={para} className="text-zinc-400 text-base leading-relaxed mb-4">
+                <p key={para} className="text-zinc-300 text-base leading-relaxed mb-4">
                   {para}
                 </p>
               ))}
@@ -302,19 +302,19 @@ export default async function ServiceGalleryPage({
               <ol className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <li className="bg-zinc-800/60 border border-zinc-700 rounded-2xl p-6">
                   <h3 className="text-white font-semibold mb-2">1. Send a request</h3>
-                  <p className="text-zinc-400 text-sm leading-relaxed">
+                  <p className="text-zinc-300 text-sm leading-relaxed">
                     Book online and we&apos;ll confirm the details with you directly.
                   </p>
                 </li>
                 <li className="bg-zinc-800/60 border border-zinc-700 rounded-2xl p-6">
                   <h3 className="text-white font-semibold mb-2">2. We come to you</h3>
-                  <p className="text-zinc-400 text-sm leading-relaxed">
+                  <p className="text-zinc-300 text-sm leading-relaxed">
                     Home, office or wherever your car is parked. No drop-off, no waiting room.
                   </p>
                 </li>
                 <li className="bg-zinc-800/60 border border-zinc-700 rounded-2xl p-6">
                   <h3 className="text-white font-semibold mb-2">3. Nothing needed from you</h3>
-                  <p className="text-zinc-400 text-sm leading-relaxed">
+                  <p className="text-zinc-300 text-sm leading-relaxed">
                     We bring our own water and power, so apartments, condos and workplaces all work.
                   </p>
                 </li>
@@ -330,7 +330,7 @@ export default async function ServiceGalleryPage({
                 {rich.faqs.map((f) => (
                   <div key={f.q}>
                     <h3 className="text-white font-semibold mb-2">{f.q}</h3>
-                    <p className="text-zinc-400 text-sm md:text-base leading-relaxed">{f.a}</p>
+                    <p className="text-zinc-300 text-sm md:text-base leading-relaxed">{f.a}</p>
                   </div>
                 ))}
               </div>
@@ -363,7 +363,7 @@ export default async function ServiceGalleryPage({
       <section className="py-16 px-6 border-t border-zinc-800">
         <div className="max-w-6xl mx-auto">
           {photos.length > 0 && (
-            <p className="text-zinc-700 text-xs uppercase tracking-[0.2em] font-semibold mb-10 text-center">
+            <p className="text-zinc-400 text-xs uppercase tracking-[0.2em] font-semibold mb-10 text-center">
               {photos.length} {photos.length === 1 ? "photo" : "photos"}
             </p>
           )}
@@ -375,13 +375,13 @@ export default async function ServiceGalleryPage({
       {/* ── Bottom CTA ── */}
       <section className="border-t border-zinc-900 mt-8 py-24 px-6 text-center">
         <div className="max-w-lg mx-auto">
-          <p className="text-zinc-600 text-xs uppercase tracking-[0.2em] font-semibold mb-5">
+          <p className="text-zinc-400 text-xs uppercase tracking-[0.2em] font-semibold mb-5">
             Ready to get started?
           </p>
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-4">
             Book your {config.title.toLowerCase()}
           </h2>
-          <p className="text-zinc-500 text-sm leading-relaxed mb-9">
+          <p className="text-zinc-300 text-sm leading-relaxed mb-9">
             Send a booking request and we'll confirm the details with you directly.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -393,7 +393,7 @@ export default async function ServiceGalleryPage({
             </Link>
             <Link
               href="/services"
-              className="border border-zinc-800 hover:border-zinc-600 text-zinc-500 hover:text-zinc-300 font-semibold px-8 py-3 rounded-lg transition-all duration-200 text-sm"
+              className="border border-zinc-800 hover:border-zinc-600 text-zinc-300 hover:text-white font-semibold px-8 py-3 rounded-lg transition-all duration-200 text-sm"
             >
               View All Services
             </Link>
