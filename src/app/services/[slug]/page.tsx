@@ -36,7 +36,7 @@ const SERVICE_CONFIG = {
     title: "Paint Enhancement",
     subtitle: "Gloss. Depth. Clarity.",
     description:
-      "A single-stage machine polishing process that removes light swirl marks and surface imperfections, dramatically improving your paint's gloss and depth. A noticeable upgrade from any standard detail.",
+      "A single-stage machine polishing process that reduces light swirl marks and surface imperfections, dramatically improving your paint's gloss and depth. A noticeable upgrade from any standard detail.",
     category: "paint-enhancement",
     bookLabel: "Get a Quote",
   },
@@ -44,7 +44,7 @@ const SERVICE_CONFIG = {
     title: "Paint Correction",
     subtitle: "Near-perfect paint, restored.",
     description:
-      "A multi-stage machine polishing process that systematically removes scratches, swirl marks, water spots, and oxidation. The result is paint that reflects light the way it was designed to — deep, clear, and flawless.",
+      "A multi-stage machine polishing process that systematically reduces or removes scratches, swirl marks, water spots, and oxidation. The result is paint that reflects light the way it was designed to — deep, clear, and flawless.",
     category: "paint-correction",
     bookLabel: "Get a Quote",
   },
@@ -61,8 +61,7 @@ const SERVICE_CONFIG = {
 type Slug = keyof typeof SERVICE_CONFIG;
 
 // ─── Full page content (only facts already published on the site) ─────────────
-// Ceramic Coating is the model page (Dec 15, 2026). Other services keep the
-// short layout until their copy is approved.
+// Ceramic Coating is the model page (Dec 15, 2026); the other five follow it.
 
 type Tier = { name: string; price: string; includes: string[]; bestFor: string; badge?: string };
 type Faq = { q: string; a: string };
@@ -77,6 +76,21 @@ type RichContent = {
   faqHeading: string;
   faqs: Faq[];
   related: { label: string; href: string }[];
+};
+
+const MOBILE_INTRO =
+  "The work is done at your home or workplace in Taunton and nearby towns. We bring our own water and power, so no hookups or shop visit are needed.";
+const MOBILE_FAQ: Faq = {
+  q: "Do you come to me?",
+  a: "Yes. CMT Detailing is fully mobile. We work at your home or workplace and bring our own water and power, so no hookups or shop visit are needed.",
+};
+const PLANS_FAQ: Faq = {
+  q: "Do you offer maintenance plans?",
+  a: "Yes. Monthly ($120–$160 per visit), Bi-Weekly ($90–$130 per visit) and Weekly ($60–$100 per visit) plans are available. An initial detail or coating is required before enrollment.",
+};
+const ENH_VS_CORR_FAQ: Faq = {
+  q: "Paint enhancement or paint correction: which do I need?",
+  a: "Enhancement suits vehicles with light swirl marks looking for a noticeable improvement. Correction is for owners wanting near-perfect paint and maximum visual impact. Not sure which one fits your car? Send a request and we'll confirm the details with you.",
 };
 
 const RICH: Partial<Record<string, RichContent>> = {
@@ -145,6 +159,245 @@ const RICH: Partial<Record<string, RichContent>> = {
       { label: "Paint enhancement in Taunton", href: "/services/paint-enhancement" },
       { label: "Paint correction in Taunton", href: "/services/paint-correction" },
       { label: "Full detail in Taunton", href: "/services/full-detail" },
+      { label: "All services and prices", href: "/services" },
+      { label: "Towns we serve", href: "/locations" },
+    ],
+  },
+  "full-detail": {
+    h1: "Full Detail in Taunton, MA",
+    metaDescription:
+      "Mobile full detail in Taunton, MA, $250–$350. Full interior cleaning plus exterior wash and decontamination, done at your home or workplace. Send a request.",
+    intro: [
+      "A complete interior and exterior reset to bring your vehicle back to a like-new condition. Full interior cleaning is combined with a detailed exterior treatment, the best option when your vehicle needs a thorough refresh inside and out.",
+      MOBILE_INTRO,
+    ],
+    tiersHeading: "Full detail price",
+    tiers: [
+      {
+        name: "Full Detail",
+        price: "$250–$350",
+        includes: ["Full interior cleaning", "Exterior wash & decontamination", "Interior & exterior finishing"],
+        bestFor: "Vehicles that need a full reset inside and out.",
+        badge: "Most Popular",
+      },
+    ],
+    compare: {
+      heading: "Full detail vs. interior or exterior only",
+      body: [
+        "A Full Detail covers the inside and outside in one visit. If only the inside needs work, an Interior Detail is $150–$250. If only the outside needs work, an Exterior Detail is $100–$180.",
+        "For paint with swirl marks or scratches, Paint Enhancement (from $500) and Paint Correction ($800–$1,200+) are machine polishing services that go beyond a detail.",
+      ],
+    },
+    faqHeading: "Full detail questions",
+    faqs: [
+      {
+        q: "How much does a full detail cost in Taunton, MA?",
+        a: "A Full Detail is $250–$350. Send a request with your vehicle and we'll confirm the details with you directly.",
+      },
+      {
+        q: "What's included in a full detail?",
+        a: "Full interior cleaning, an exterior wash and decontamination, and interior and exterior finishing.",
+      },
+      {
+        q: "What's the difference between a full detail and an interior detail?",
+        a: "An Interior Detail ($150–$250) covers the inside only. A Full Detail adds the exterior wash, decontamination and finishing, so the whole vehicle is done in one visit.",
+      },
+      MOBILE_FAQ,
+      PLANS_FAQ,
+    ],
+    related: [
+      { label: "Interior detail in Taunton", href: "/services/interior-detail" },
+      { label: "Exterior detail in Taunton", href: "/services/exterior-detail" },
+      { label: "Paint enhancement in Taunton", href: "/services/paint-enhancement" },
+      { label: "Ceramic coating in Taunton", href: "/services/ceramic-coating" },
+      { label: "All services and prices", href: "/services" },
+      { label: "Towns we serve", href: "/locations" },
+    ],
+  },
+  "paint-correction": {
+    h1: "Paint Correction in Taunton, MA",
+    metaDescription:
+      "Paint correction in Taunton, MA, $800–$1,200+. Multi-stage machine polishing that reduces or removes scratches and swirl marks, done at your home. Send a request.",
+    intro: [
+      "A multi-step machine polishing process that restores your paint to near-perfect condition. It reduces or removes scratches, swirl marks, water spots and oxidation for deep, clear gloss.",
+      MOBILE_INTRO,
+    ],
+    tiersHeading: "Paint correction price",
+    tiers: [
+      {
+        name: "Paint Correction",
+        price: "$800–$1,200+",
+        includes: ["Reduces scratches & swirl marks", "Deep gloss restoration", "Precision machine polishing"],
+        bestFor: "Owners wanting near-perfect paint and maximum visual impact.",
+      },
+    ],
+    compare: {
+      heading: "Paint correction vs. paint enhancement",
+      body: [
+        "Enhancement is a single-stage machine polish that reduces light swirl marks (from $500). Correction is a multi-stage polish that reduces or removes scratches, swirl marks, water spots and oxidation ($800–$1,200+).",
+        "Paint correction is also included in the 9-Year Ceramic Coating (from $2,000): the paint is corrected first, then protected.",
+      ],
+    },
+    faqHeading: "Paint correction questions",
+    faqs: [
+      {
+        q: "How much does paint correction cost in Taunton, MA?",
+        a: "Paint Correction is $800–$1,200+. Send a request with your vehicle and we'll confirm the details with you directly.",
+      },
+      ENH_VS_CORR_FAQ,
+      {
+        q: "Is paint correction included in a ceramic coating?",
+        a: "The 9-Year Coating includes paint correction. The 7-Year includes paint enhancement, and the 1-Year includes a light polish.",
+      },
+      MOBILE_FAQ,
+    ],
+    related: [
+      { label: "Paint enhancement in Taunton", href: "/services/paint-enhancement" },
+      { label: "Ceramic coating in Taunton", href: "/services/ceramic-coating" },
+      { label: "Full detail in Taunton", href: "/services/full-detail" },
+      { label: "All services and prices", href: "/services" },
+      { label: "Towns we serve", href: "/locations" },
+    ],
+  },
+  "paint-enhancement": {
+    h1: "Paint Enhancement in Taunton, MA",
+    metaDescription:
+      "Paint enhancement in Taunton, MA from $500. Single-stage machine polish that reduces light swirl marks and boosts gloss, done at your home. Send a request.",
+    intro: [
+      "A single-stage machine polish that reduces light swirl marks and surface imperfections and noticeably improves your paint's gloss, depth and clarity. It's an ideal upgrade from a standard detail.",
+      MOBILE_INTRO,
+    ],
+    tiersHeading: "Paint enhancement price",
+    tiers: [
+      {
+        name: "Paint Enhancement",
+        price: "From $500",
+        includes: ["Light swirl reduction", "Gloss & depth enhancement", "Ideal upgrade from a standard detail"],
+        bestFor: "Vehicles with light swirl marks looking for a noticeable improvement.",
+      },
+    ],
+    compare: {
+      heading: "Paint enhancement vs. paint correction",
+      body: [
+        "Enhancement is a single-stage machine polish that reduces light swirl marks (from $500). Correction is a multi-stage polish that reduces or removes scratches, swirl marks, water spots and oxidation ($800–$1,200+).",
+        "Paint enhancement is also included in the 7-Year Ceramic Coating ($1,500–$1,800): the paint is improved first, then protected.",
+      ],
+    },
+    faqHeading: "Paint enhancement questions",
+    faqs: [
+      {
+        q: "How much does paint enhancement cost in Taunton, MA?",
+        a: "Paint Enhancement starts at $500. Send a request with your vehicle and we'll confirm the details with you directly.",
+      },
+      ENH_VS_CORR_FAQ,
+      {
+        q: "Is paint enhancement included in a ceramic coating?",
+        a: "The 7-Year Coating includes paint enhancement. The 9-Year includes paint correction, and the 1-Year includes a light polish.",
+      },
+      MOBILE_FAQ,
+    ],
+    related: [
+      { label: "Paint correction in Taunton", href: "/services/paint-correction" },
+      { label: "Ceramic coating in Taunton", href: "/services/ceramic-coating" },
+      { label: "Exterior detail in Taunton", href: "/services/exterior-detail" },
+      { label: "All services and prices", href: "/services" },
+      { label: "Towns we serve", href: "/locations" },
+    ],
+  },
+  "interior-detail": {
+    h1: "Interior Detail in Taunton, MA",
+    metaDescription:
+      "Mobile interior detailing in Taunton, MA, $150–$250. Vacuum, deep surface cleaning, plastics, trim and windows, done at your home or workplace. Send a request.",
+    intro: [
+      "A deep interior cleaning designed to restore cleanliness, comfort and freshness, covering vacuuming, steam cleaning, plastics, leather, glass and odor elimination.",
+      MOBILE_INTRO,
+    ],
+    tiersHeading: "Interior detail price",
+    tiers: [
+      {
+        name: "Interior Detail",
+        price: "$150–$250",
+        includes: ["Full vacuum and debris removal", "Deep surface cleaning", "Plastics and trim restored", "Windows cleaned"],
+        bestFor: "Vehicles needing a full interior refresh or heavy use cleaning.",
+      },
+    ],
+    addOns: "Add-ons: pet hair removal and stain removal, priced by quote.",
+    compare: {
+      heading: "Interior detail vs. full detail",
+      body: [
+        "An Interior Detail focuses on the inside of your vehicle. A Full Detail ($250–$350) combines full interior cleaning with an exterior wash and decontamination, for a full reset inside and out.",
+        "If only the outside needs attention, an Exterior Detail ($100–$180) covers hand wash, wheels and tires, paint decontamination and a protective finish.",
+      ],
+    },
+    faqHeading: "Interior detail questions",
+    faqs: [
+      {
+        q: "How much does an interior detail cost in Taunton, MA?",
+        a: "An Interior Detail is $150–$250. Send a request with your vehicle and we'll confirm the details with you directly.",
+      },
+      {
+        q: "What's included in an interior detail?",
+        a: "A full vacuum and debris removal, deep surface cleaning, plastics and trim restored, and windows cleaned.",
+      },
+      {
+        q: "Can you remove pet hair and stains?",
+        a: "Yes. Pet hair removal and stain removal are available as add-ons, priced by quote.",
+      },
+      MOBILE_FAQ,
+      PLANS_FAQ,
+    ],
+    related: [
+      { label: "Full detail in Taunton", href: "/services/full-detail" },
+      { label: "Exterior detail in Taunton", href: "/services/exterior-detail" },
+      { label: "All services and prices", href: "/services" },
+      { label: "Towns we serve", href: "/locations" },
+    ],
+  },
+  "exterior-detail": {
+    h1: "Exterior Detail in Taunton, MA",
+    metaDescription:
+      "Mobile exterior detailing in Taunton, MA, $100–$180. Hand wash, wheels and tires, paint decontamination and a protective finish at your home. Send a request.",
+    intro: [
+      "A thorough exterior cleaning that goes beyond a standard wash: hand wash, clay bar decontamination, wheel and tire treatment, and a protective finish to restore shine and protect your vehicle's finish.",
+      MOBILE_INTRO,
+    ],
+    tiersHeading: "Exterior detail price",
+    tiers: [
+      {
+        name: "Exterior Detail",
+        price: "$100–$180",
+        includes: ["Hand wash & dry", "Wheels and tires cleaned", "Paint decontamination", "Protective finish applied"],
+        bestFor: "Maintaining your vehicle's exterior and restoring shine.",
+      },
+    ],
+    addOns: "Add-ons: glass coating $75–$150, wheel coating $150–$300.",
+    compare: {
+      heading: "Exterior detail vs. paint enhancement",
+      body: [
+        "An Exterior Detail cleans and protects your paint. Paint Enhancement (from $500) is a single-stage machine polish that reduces light swirl marks and improves gloss and depth.",
+        "For the inside and outside together, a Full Detail ($250–$350) combines full interior cleaning with an exterior wash and decontamination.",
+      ],
+    },
+    faqHeading: "Exterior detail questions",
+    faqs: [
+      {
+        q: "How much does an exterior detail cost in Taunton, MA?",
+        a: "An Exterior Detail is $100–$180. Send a request with your vehicle and we'll confirm the details with you directly.",
+      },
+      {
+        q: "What's included in an exterior detail?",
+        a: "A hand wash and dry, wheels and tires cleaned, paint decontamination with a clay bar, and a protective finish applied.",
+      },
+      {
+        q: "Will an exterior detail take out swirl marks?",
+        a: "An Exterior Detail cleans and protects the paint. For light swirl marks, Paint Enhancement is a single-stage machine polish that reduces them. For scratches, swirl marks, water spots and oxidation, Paint Correction is a multi-stage polish that reduces or removes them.",
+      },
+      MOBILE_FAQ,
+    ],
+    related: [
+      { label: "Interior detail in Taunton", href: "/services/interior-detail" },
+      { label: "Full detail in Taunton", href: "/services/full-detail" },
+      { label: "Paint enhancement in Taunton", href: "/services/paint-enhancement" },
       { label: "All services and prices", href: "/services" },
       { label: "Towns we serve", href: "/locations" },
     ],
@@ -247,7 +500,7 @@ export default async function ServiceGalleryPage({
               <h2 className="font-display text-3xl md:text-4xl font-bold text-white text-center mb-12">
                 {rich.tiersHeading}
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className={rich.tiers.length === 1 ? "max-w-md mx-auto" : "grid grid-cols-1 md:grid-cols-3 gap-6"}>
                 {rich.tiers.map((t) => (
                   <div
                     key={t.name}
