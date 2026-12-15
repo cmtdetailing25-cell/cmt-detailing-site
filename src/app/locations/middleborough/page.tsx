@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/locations/middleborough" },
   title: "Mobile Car Detailing in Middleborough, MA | CMT Detailing",
   description:
-    "Mobile car detailing in Middleborough, MA — interior, full details, paint correction & ceramic coating at your driveway. From $100. We come to you.",
+    "Mobile car detailing in Middleborough, MA — interior, full details, paint correction & ceramic coating at your driveway. Exterior details from $100, interior from $150. We come to you.",
   openGraph: {
     type: "website",
     siteName: "CMT Detailing",
     title: "Mobile Car Detailing in Middleborough, MA | CMT Detailing",
     description:
-      "Mobile car detailing in Middleborough, MA — interior, full details, paint correction & ceramic coating at your driveway. From $100. We come to you.",
+      "Mobile car detailing in Middleborough, MA — interior, full details, paint correction & ceramic coating at your driveway. Exterior details from $100, interior from $150. We come to you.",
     url: `${SITE_URL}/locations/middleborough`,
     images: [
       {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mobile Car Detailing in Middleborough, MA | CMT Detailing",
     description:
-      "Mobile car detailing in Middleborough, MA — interior, full details, paint correction & ceramic coating at your driveway. From $100. We come to you.",
+      "Mobile car detailing in Middleborough, MA — interior, full details, paint correction & ceramic coating at your driveway. Exterior details from $100, interior from $150. We come to you.",
     images: ["/images/hero-mustang.jpg"],
   },
 };
@@ -56,14 +56,14 @@ const services = [
     name: "Paint Enhancement",
     price: "From $500",
     description:
-      "Single-stage machine polishing that removes light swirl marks and restores gloss and depth.",
+      "Single-stage machine polishing that reduces light swirl marks and restores gloss and depth.",
     href: "/services/paint-enhancement",
   },
   {
     name: "Paint Correction",
     price: "From $800",
     description:
-      "Multi-stage machine polishing to remove scratches, swirl marks, water spots, and oxidation.",
+      "Multi-stage machine polishing to reduce or remove scratches, swirl marks, water spots, and oxidation.",
     href: "/services/paint-correction",
   },
   {
@@ -77,22 +77,30 @@ const services = [
 
 const townJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Mobile Car Detailing in Middleborough, MA",
-  serviceType: "Mobile Car Detailing",
-  provider: {
-    "@type": "LocalBusiness",
-    name: "CMT Detailing",
-    url: SITE_URL,
-    priceRange: "$$",
-  },
-  areaServed: {
-    "@type": "City",
-    name: "Middleborough",
-    addressRegion: "MA",
-    addressCountry: "US",
-  },
-  url: `${SITE_URL}/locations/middleborough`,
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${SITE_URL}/locations/middleborough#service`,
+      name: "Mobile Car Detailing in Middleborough, MA",
+      serviceType: "Mobile Car Detailing",
+      provider: { "@id": `${SITE_URL}/#business` },
+      areaServed: {
+        "@type": "City",
+        name: "Middleborough",
+        addressRegion: "MA",
+        addressCountry: "US",
+      },
+      url: `${SITE_URL}/locations/middleborough`,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Service Area", item: `${SITE_URL}/locations` },
+        { "@type": "ListItem", position: 3, name: "Middleborough", item: `${SITE_URL}/locations/middleborough` },
+      ],
+    },
+  ],
 };
 
 export default function MiddleboroughPage() {
@@ -106,6 +114,16 @@ export default function MiddleboroughPage() {
       {/* ── Header ── */}
       <section className="pt-24 pb-16 px-6 text-center">
         <div className="max-w-2xl mx-auto">
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <ol className="flex flex-wrap justify-center items-center gap-2 text-xs text-zinc-400">
+              <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
+              <li aria-hidden="true">›</li>
+              <li><Link href="/locations" className="hover:text-white transition-colors">Service Area</Link></li>
+              <li aria-hidden="true">›</li>
+              <li aria-current="page" className="text-zinc-300">Middleborough</li>
+            </ol>
+          </nav>
+
           <p className="text-zinc-600 text-xs font-semibold uppercase tracking-[0.25em] mb-4">
             CMT Detailing · Middleborough, MA
           </p>
@@ -214,11 +232,23 @@ export default function MiddleboroughPage() {
           </h2>
           <p className="text-zinc-400 text-base leading-relaxed">
             In addition to Middleborough, CMT Detailing provides mobile detailing
-            throughout Taunton, Raynham, Bridgewater, Lakeville,
-            Norton, Dighton, Berkley, and Easton, MA.
+            throughout{" "}
+            <Link href="/" className="text-accent-light hover:text-accent underline underline-offset-2">Taunton</Link>{", "}
+            <Link href="/locations/raynham" className="text-accent-light hover:text-accent underline underline-offset-2">Raynham</Link>{", "}
+            <Link href="/locations/bridgewater" className="text-accent-light hover:text-accent underline underline-offset-2">Bridgewater</Link>{", "}
+            <Link href="/locations/lakeville" className="text-accent-light hover:text-accent underline underline-offset-2">Lakeville</Link>{", "}
+            <Link href="/locations/norton" className="text-accent-light hover:text-accent underline underline-offset-2">Norton</Link>{", "}
+            <Link href="/locations/dighton" className="text-accent-light hover:text-accent underline underline-offset-2">Dighton</Link>{", "}
+            <Link href="/locations/berkley" className="text-accent-light hover:text-accent underline underline-offset-2">Berkley</Link>{", and "}
+            <Link href="/locations/easton" className="text-accent-light hover:text-accent underline underline-offset-2">Easton</Link>, MA.
           </p>
           <p className="text-zinc-500 text-sm leading-relaxed mt-4">
             Hours: 7:00 AM – 6:00 PM, Monday – Sunday.
+          </p>
+          <p className="text-sm mt-4">
+            <Link href="/locations" className="text-accent-light hover:text-accent underline underline-offset-2">
+              See every town we serve
+            </Link>
           </p>
         </div>
       </section>

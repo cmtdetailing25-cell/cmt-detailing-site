@@ -32,11 +32,18 @@ export default function HeroContent() {
       initial="hidden"
       animate="show"
     >
+      <motion.p
+        variants={item}
+        className="text-gray-200 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] mb-4"
+      >
+        Mobile Detailing Done Right
+      </motion.p>
+
       <motion.h1
         variants={item}
         className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight max-w-3xl mx-auto mb-4 sm:mb-6"
       >
-        Mobile Detailing Done Right
+        Mobile Car Detailing in Taunton, MA
       </motion.h1>
 
       <motion.p
