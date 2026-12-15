@@ -6,6 +6,7 @@ import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import SeasonBanner from "@/components/SeasonBanner";
+import SiteFooter from "@/components/SiteFooter";
 import { SITE_URL } from "@/lib/site";
 
 const montserrat = Montserrat({
@@ -58,6 +59,7 @@ export const metadata: Metadata = {
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": `${SITE_URL}/#business`,
   name: "CMT Detailing",
   description:
     "Professional mobile car detailing in Taunton, MA — interior, exterior and full details, paint enhancement and correction, and ceramic coating, brought directly to your driveway.",
@@ -106,6 +108,7 @@ export default function RootLayout({
         <SeasonBanner />
         <Navbar />
         <main>{children}</main>
+        <SiteFooter />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

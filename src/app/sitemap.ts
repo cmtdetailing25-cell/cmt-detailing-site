@@ -3,139 +3,144 @@ import { SITE_URL } from "@/lib/site";
 
 const BASE = SITE_URL;
 
+// lastmod = real date of the last content change, not the build time.
+// Dec 15, 2026: every page changed (season banner, sitewide footer links; service,
+// town, home and /locations content). Update a page's date only when its content changes.
+const LAST_CONTENT_CHANGE = new Date("2026-12-15");
+
 export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
 
     {
       url:             `${BASE}/`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "weekly",
       priority:        1.0,
     },
 
     {
       url:             `${BASE}/services`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "weekly",
       priority:        0.9,
     },
 
     {
       url:             `${BASE}/book`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.9,
     },
 
     {
       url:             `${BASE}/about`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.6,
     },
 
     {
       url:             `${BASE}/locations`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/locations/raynham`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/locations/bridgewater`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/locations/middleborough`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/locations/lakeville`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/locations/norton`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/locations/easton`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/locations/dighton`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/locations/berkley`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/services/interior-detail`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/services/exterior-detail`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/services/full-detail`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.8,
     },
 
     {
       url:             `${BASE}/services/paint-enhancement`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.7,
     },
 
     {
       url:             `${BASE}/services/paint-correction`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.7,
     },
 
     {
       url:             `${BASE}/services/ceramic-coating`,
-      lastModified:    new Date(),
+      lastModified:    LAST_CONTENT_CHANGE,
       changeFrequency: "monthly",
       priority:        0.7,
     },

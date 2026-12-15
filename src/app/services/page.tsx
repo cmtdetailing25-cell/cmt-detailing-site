@@ -315,7 +315,7 @@ function ServiceCard({
             href={galleryHref}
             className="block text-center text-accent-light hover:text-accent text-xs font-medium py-1.5 transition-colors"
           >
-            View Gallery →
+            Details &amp; photos →
           </Link>
         )}
       </div>
@@ -369,7 +369,7 @@ export default function ServicesPage() {
               href="/services/interior-detail"
               className="bg-white/10 backdrop-blur-sm border border-white/30 text-white hover:bg-white/20 font-semibold px-10 py-3 rounded-lg transition-all duration-200"
             >
-              View Gallery
+              See Interior Detail Photos
             </Link>
           </div>
         </FadeUp>

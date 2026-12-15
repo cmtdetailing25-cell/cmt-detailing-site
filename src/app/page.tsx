@@ -32,9 +32,15 @@ const services = [
     href: "/services/full-detail",
   },
   {
+    name: "Paint Enhancement",
+    description:
+      "Single-stage machine polishing that reduces light swirl marks and restores gloss and depth.",
+    href: "/services/paint-enhancement",
+  },
+  {
     name: "Paint Correction",
     description:
-      "Machine polishing to remove swirl marks, light scratches, and oxidation from your paint.",
+      "Machine polishing that reduces swirl marks, light scratches, and oxidation in your paint.",
     href: "/services/paint-correction",
   },
   {
@@ -43,6 +49,21 @@ const services = [
       "Long-lasting paint protection with a professional ceramic coating that repels water and dirt.",
     href: "/services/ceramic-coating",
   },
+];
+
+const startingPrices = [
+  { name: "Exterior Detail", price: "From $100", href: "/services/exterior-detail" },
+  { name: "Interior Detail", price: "From $150", href: "/services/interior-detail" },
+  { name: "Full Detail", price: "From $250", href: "/services/full-detail" },
+  { name: "Paint Enhancement", price: "From $500", href: "/services/paint-enhancement" },
+  { name: "Paint Correction", price: "From $800", href: "/services/paint-correction" },
+  { name: "Ceramic Coating", price: "From $1,000", href: "/services/ceramic-coating" },
+];
+
+const howItWorks = [
+  { title: "1. Send a request", body: "Book online and we'll confirm the details with you directly." },
+  { title: "2. We come to you", body: "Home, office or wherever your car is parked. No drop-off, no waiting room." },
+  { title: "3. Nothing needed from you", body: "We bring our own water and power, so apartments, condos and workplaces all work." },
 ];
 
 const whyPoints = [
@@ -134,7 +155,7 @@ export default function HomePage() {
                       {img.label}
                     </p>
                     <span className="text-accent-light text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                      View Gallery →
+                      See {img.label.toLowerCase()} photos →
                     </span>
                   </div>
                 </Link>
@@ -172,7 +193,7 @@ export default function HomePage() {
                     {service.description}
                   </p>
                   <span className="text-accent-light text-xs font-medium mt-1 opacity-60 group-hover:opacity-100 transition-opacity">
-                    View Gallery →
+                    See {service.name.toLowerCase()} details →
                   </span>
                 </Link>
               </FadeUp>
@@ -193,6 +214,57 @@ export default function HomePage() {
               </div>
             </FadeUp>
           </div>
+        </div>
+      </section>
+
+      {/* ── Starting prices ── */}
+      <section className="bg-gradient-to-b from-zinc-950 to-zinc-900 py-20 px-6 border-t border-zinc-800">
+        <div className="max-w-5xl mx-auto">
+          <FadeUp className="text-center mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+              Starting Prices
+            </h2>
+            <p className="text-zinc-400 max-w-xl mx-auto text-base leading-relaxed">
+              Same prices in every town we serve.
+            </p>
+          </FadeUp>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {startingPrices.map((p) => (
+              <li key={p.href}>
+                <Link
+                  href={p.href}
+                  className="flex justify-between gap-3 bg-zinc-800/60 border border-zinc-700 hover:border-accent/70 rounded-xl p-4"
+                >
+                  <span className="text-white font-semibold text-sm">{p.name}</span>
+                  <span className="text-accent-light text-sm">{p.price}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="text-zinc-400 text-sm text-center mt-8">
+            <Link href="/services" className="underline underline-offset-2 hover:text-white">
+              See every package and price
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ── How mobile service works ── */}
+      <section className="bg-zinc-900 py-20 px-6 border-t border-zinc-800">
+        <div className="max-w-5xl mx-auto">
+          <FadeUp className="text-center mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-white">
+              How Mobile Service Works
+            </h2>
+          </FadeUp>
+          <ol className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {howItWorks.map((step) => (
+              <li key={step.title} className="bg-zinc-800/60 border border-zinc-700 rounded-2xl p-6">
+                <h3 className="text-white font-semibold mb-2">{step.title}</h3>
+                <p className="text-zinc-400 text-sm leading-relaxed">{step.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -233,8 +305,16 @@ export default function HomePage() {
           </h2>
           <p className="text-zinc-400 text-base leading-relaxed">
             CMT Detailing provides mobile detailing services throughout Taunton,
-            MA and nearby towns. We come to you — wherever your vehicle is
-            parked.
+            MA and nearby towns, including{" "}
+            <Link href="/locations/raynham" className="text-accent-light hover:text-accent underline underline-offset-2">Raynham</Link>
+            {" "}and{" "}
+            <Link href="/locations/bridgewater" className="text-accent-light hover:text-accent underline underline-offset-2">Bridgewater</Link>.
+            We come to you — wherever your vehicle is parked.
+          </p>
+          <p className="text-sm mt-5">
+            <Link href="/locations" className="text-accent-light hover:text-accent underline underline-offset-2">
+              See every town we serve
+            </Link>
           </p>
         </FadeUp>
       </section>
