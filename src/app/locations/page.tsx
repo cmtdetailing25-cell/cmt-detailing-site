@@ -78,6 +78,9 @@ export default function LocationsPage() {
               </li>
             ))}
           </ul>
+          <p className="text-zinc-400 text-sm text-center mt-8">
+            We also serve Attleboro, Mansfield, Fall River, Rehoboth, Freetown and Somerset, MA.
+          </p>
         </div>
       </section>
 
