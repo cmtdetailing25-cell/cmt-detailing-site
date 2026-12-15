@@ -83,7 +83,7 @@ const RICH: Partial<Record<string, RichContent>> = {
   "ceramic-coating": {
     h1: "Ceramic Coating in Taunton, MA",
     metaDescription:
-      "Ceramic coating in Taunton, MA from $1,000. 1-, 7- and 9-year packages with full prep and decontamination, done at your driveway. Mobile across Taunton & nearby towns.",
+      "Ceramic coating in Taunton, MA from $1,000. 1-, 7- and 9-year packages with full prep, done in your driveway. See prices and send a request.",
     intro: [
       "A professional-grade ceramic coating bonds to your paint and creates a durable, hydrophobic layer that repels water, contaminants and UV damage while adding a deep, lasting gloss.",
       "CMT Detailing offers three coating packages, from 1-year entry protection to a 9-year coating for long-term ownership. Every package starts with full prep and decontamination, and the work is done at your home or workplace in Taunton and nearby towns.",
@@ -92,20 +92,20 @@ const RICH: Partial<Record<string, RichContent>> = {
     tiers: [
       {
         name: "1-Year Protection",
-        price: "Starting at $1,000",
+        price: "From $1,000",
         includes: ["Full prep & decontamination", "Light polish", "Hydrophobic protection", "Easier maintenance"],
         bestFor: "Short-term protection and maintenance.",
       },
       {
         name: "7-Year Coating",
-        price: "Starting at $1,500–$1,800",
+        price: "$1,500–$1,800",
         includes: ["Full prep & decontamination", "Paint enhancement included", "Maximum gloss & depth", "Glass coating included"],
         bestFor: "Most customers wanting long-term protection and value.",
         badge: "Most Popular",
       },
       {
         name: "9-Year Coating",
-        price: "Starting at $2,000+",
+        price: "From $2,000",
         includes: ["Full prep & decontamination", "Paint correction included", "Maximum durability", "Premium gloss & finish"],
         bestFor: "Maximum protection and long-term ownership.",
       },
@@ -114,7 +114,7 @@ const RICH: Partial<Record<string, RichContent>> = {
     compare: {
       heading: "Ceramic coating vs. paint enhancement and correction",
       body: [
-        "Paint enhancement and paint correction improve how your paint looks. Enhancement is a single-stage machine polish that removes light swirl marks (from $500). Correction is a multi-stage polish that removes scratches, swirl marks, water spots and oxidation (from $800–$1,200+).",
+        "Paint enhancement and paint correction improve how your paint looks. Enhancement is a single-stage machine polish that reduces light swirl marks (from $500). Correction is a multi-stage polish that reduces or removes scratches, swirl marks, water spots and oxidation ($800–$1,200+).",
         "A ceramic coating protects the finish once it's been prepped. That's why the 7-Year Coating includes paint enhancement and the 9-Year Coating includes paint correction: the paint is improved first, then protected.",
       ],
     },
@@ -122,7 +122,7 @@ const RICH: Partial<Record<string, RichContent>> = {
     faqs: [
       {
         q: "How much does ceramic coating cost in Taunton, MA?",
-        a: "Packages start at $1,000 for 1-Year Protection, $1,500–$1,800 for the 7-Year Coating and $2,000+ for the 9-Year Coating. Send a request with your vehicle and we'll confirm the details with you directly.",
+        a: "Packages are from $1,000 for 1-Year Protection, $1,500–$1,800 for the 7-Year Coating and from $2,000 for the 9-Year Coating. Send a request with your vehicle and we'll confirm the details with you directly.",
       },
       {
         q: "What's the difference between the 1-, 7- and 9-year packages?",
@@ -130,7 +130,7 @@ const RICH: Partial<Record<string, RichContent>> = {
       },
       {
         q: "Do I need paint correction before a ceramic coating?",
-        a: "The prep is built into each package: a light polish on the 1-Year, paint enhancement on the 7-Year and paint correction on the 9-Year.",
+        a: "You don't need to book it separately. Paint correction is included in the 9-Year Coating, the 7-Year includes paint enhancement, and the 1-Year includes a light polish. Not sure which one fits your car? Send a request and we'll confirm the details with you.",
       },
       {
         q: "Do you come to me?",
