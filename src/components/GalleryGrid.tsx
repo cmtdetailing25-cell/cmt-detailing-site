@@ -36,6 +36,22 @@ function getLabelStyle(label: string | null): { cls: string; text: string } | nu
   return { cls: "bg-black/70 text-white border border-white/10", text: label };
 }
 
+// Hide raw camera/upload file names (e.g. "IMG 9651", UUIDs) so they never show as titles/captions.
+function isFilenameLike(text: string | null | undefined): boolean {
+  const t = (text ?? "").trim();
+  if (!t) return true;
+  if (/\.(jpe?g|png|heic|heif|webp|gif|tiff?)$/i.test(t)) return true;
+  if (/^(img|dsc|dscn|dscf|pxl|mvimg|photo|image|screenshot)[\s_-]?\d+/i.test(t)) return true;
+  if (/^[0-9a-f]{8}[\s_-][0-9a-f]{4}[\s_-][0-9a-f]{4}[\s_-][0-9a-f]{4}[\s_-][0-9a-f]{12}$/i.test(t)) return true;
+  return false;
+}
+
+function cleanText(text: string | null | undefined): string | null {
+  return isFilenameLike(text) ? null : (text ?? "").trim();
+}
+
+const FALLBACK_ALT = "CMT Detailing photo";
+
 function buildGroups(photos: GalleryPhoto[]): { pairs: ComparisonPair[]; singles: GalleryPhoto[] } {
   const groups = new Map<string, GalleryPhoto[]>();
 
@@ -129,8 +145,8 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
                 key={`${before.id}-${after.id}`}
                 beforeSrc={before.imageUrl}
                 afterSrc={after.imageUrl}
-                title={title}
-                caption={caption ?? undefined}
+                title={cleanText(title) ?? undefined}
+                caption={cleanText(caption) ?? undefined}
               />
             ))}
           </div>
@@ -157,7 +173,7 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={photo.imageUrl}
-                    alt={photo.title}
+                    alt={cleanText(photo.title) ?? FALLBACK_ALT}
                     className="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     loading={i < 6 ? "eager" : "lazy"}
                   />
@@ -177,9 +193,11 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
                   )}
 
                   <div className="absolute inset-x-0 bottom-0 p-4 translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                    <p className="text-white font-semibold text-sm leading-snug">{photo.title}</p>
-                    {photo.caption && (
-                      <p className="text-zinc-400 text-xs mt-0.5 leading-relaxed">{photo.caption}</p>
+                    {cleanText(photo.title) && (
+                      <p className="text-white font-semibold text-sm leading-snug">{cleanText(photo.title)}</p>
+                    )}
+                    {cleanText(photo.caption) && (
+                      <p className="text-zinc-400 text-xs mt-0.5 leading-relaxed">{cleanText(photo.caption)}</p>
                     )}
                   </div>
                 </div>
@@ -255,17 +273,19 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={singles[activeIndex].imageUrl}
-                  alt={singles[activeIndex].title}
+                  alt={cleanText(singles[activeIndex].title) ?? FALLBACK_ALT}
                   className="max-h-[76vh] max-w-full object-contain rounded-lg shadow-2xl"
                 />
 
                 <div className="text-center max-w-lg px-4">
-                  <p className="text-white font-semibold text-base leading-snug">
-                    {singles[activeIndex].title}
-                  </p>
-                  {singles[activeIndex].caption && (
+                  {cleanText(singles[activeIndex].title) && (
+                    <p className="text-white font-semibold text-base leading-snug">
+                      {cleanText(singles[activeIndex].title)}
+                    </p>
+                  )}
+                  {cleanText(singles[activeIndex].caption) && (
                     <p className="text-zinc-500 text-sm mt-1 leading-relaxed">
-                      {singles[activeIndex].caption}
+                      {cleanText(singles[activeIndex].caption)}
                     </p>
                   )}
                   {singles[activeIndex].label && (() => {

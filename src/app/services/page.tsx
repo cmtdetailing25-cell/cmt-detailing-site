@@ -106,7 +106,7 @@ const paintServices: CardData[] = [
     description:
       "A multi-step process to restore your paint to near-perfect condition.",
     bullets: [
-      "Removes scratches & swirl marks",
+      "Reduces or removes scratches and swirl marks",
       "Deep gloss restoration",
       "Precision machine polishing",
     ],
